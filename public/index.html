@@ -3,148 +3,829 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlaywrightPHP - Browser automation for PHP</title>
+    <meta name="google" content="notranslate">
+    <title>Playwright PHP - Browser Automation</title>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <style>
-      :root {
-        --color-primary-red: oklch(62% 0.23 25);
-        --color-primary-green: oklch(0.839 0.268 143.588);
-        --color-text-primary: oklch(98% 0 0);
-        --color-text-secondary: oklch(72% 0.01 260);
-        --color-text-muted: oklch(52% 0.01 260);
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        background: #05070F;
-        color: #FFFFFF;
-        min-height: 100vh;
-        display: grid;
-        place-content: center;
-      }
-
-      .loader {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        place-content: center;
-      }
-
-      .loader__logo img {
-        max-width: 6rem;
-        height: auto;
-      }
-
-      .loader__title {
-        font-size: 2rem;
-        font-weight: 200;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        color: #fffe;
-        span {
-          font-weight: 300;
-          color: #fff;
-        }
-      }
-
-      .loader__baseline {
-        font-size: 1rem;
-        color: var(--color-text-muted);
-        font-weight: 400;
-        font-stretch: semi-condensed;
-      }
-
-      .loader__github {
-        position: fixed;
-        top: 1rem;
-        right: 1rem;
-        display: block;
-        width: 2rem;
-        height: 2rem;
-        color: var(--color-text-muted);
-        transition: all var(--transition-base);
-        cursor: pointer;
-
-        svg {
-          display: block;
-          width: 100%;
-          height: 100%;
-          max-width: none;
-        }
-      }
-
-      .loader__github:hover {
-        color: var(--color-text-primary);
-        transform: scale(1.1);
-      }
-
-      .loader__links {
-        display: flex;
-        gap: 2rem;
-        justify-content: center;
-        margin-top: 2rem;
-        list-style: none;
-
-        a {
-          text-decoration: none;
-          color: var(--color-text-primary);
-          font-weight: 400;
-          transition: all 250ms;
-          font-stretch: semi-condensed;
-          opacity: .75;
-          
-          &:hover {
-            opacity: 1;
-            color: var(--color-primary-green);
-          }
-
-          span {
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-            margin-left: 0.25rem;
-            transform: translateY(-50%);
-            display: inline-block;
-          }
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./assets/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        hljs?.highlightAll();
+      });
+    </script>
+    <script type="module" src="./assets/script.js"></script>
 </head>
 <body>
-<header>
-    <a href="https://github.com/playwright-php" class="loader__github" aria-label="Playwright PHP on GitHub">
-        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-        </svg>
-    </a>
-</header>
-<main class="loader">
-    <a class="loader__logo" href="https://playwright-php.dev/" title="Playwright PHP - Browser automation for PHP developers">
-        <img src="images/playwright-php.png" height="256" width="256" alt="Playwright PHP"/>
-    </a>
-    <div>
-        <h1 class="loader__title">Playwright<span>PHP</span></h1>
-        <p class="loader__baseline">Browser automation for PHP developers</p>
-    </div>
-    <ul class="loader__links">
-        <li>
-            <a href="https://github.com/playwright-php/playwright" target="_blank">Install <span>(beta)</span></a>
-        </li>
-        <li>
-            <a href="https://github.com/playwright-php/playwright/blob/main/docs/guide.md" target="_blank">Documentation</a>
-        </li>
-        <li>
-            <a href="https://github.com/playwright-php/playwright/issues" target="_blank">Contribute</a>
-        </li>
-    </ul>
-</main>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <symbol id="icon-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <path d="m7 11 2-2-2-2"/>
+        <path d="M11 13h4"/>
+    </symbol>
+    <symbol id="icon-mouse-pointer-2" viewBox="0 0 24 24">
+        <path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/>
+        <path d="M5 3a2 2 0 0 0-2 2"/>
+        <path d="M19 3a2 2 0 0 1 2 2"/>
+        <path d="M5 21a2 2 0 0 1-2-2"/>
+        <path d="M9 3h1"/>
+        <path d="M9 21h2"/>
+        <path d="M14 3h1"/>
+        <path d="M3 9v1"/>
+        <path d="M21 9v2"/>
+        <path d="M3 14v1"/>
+    </symbol>
+    <symbol id="icon-loader" viewBox="0 0 24 24">
+        <path d="M12 2v4"/>
+        <path d="m16.2 7.8 2.9-2.9"/>
+        <path d="M18 12h4"/>
+        <path d="m16.2 16.2 2.9 2.9"/>
+        <path d="M12 18v4"/>
+        <path d="m4.9 19.1 2.9-2.9"/>
+        <path d="M2 12h4"/>
+        <path d="m4.9 4.9 2.9 2.9"/>
+    </symbol>
+    <symbol id="icon-list-checks" viewBox="0 0 24 24">
+        <path d="M13 5h8"/>
+        <path d="M13 12h8"/>
+        <path d="M13 19h8"/>
+        <path d="m3 17 2 2 4-4"/>
+        <path d="m3 7 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-focus" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+        <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+    </symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="M19.5 7a24 24 0 0 1 0 10"/>
+        <path d="M4.5 7a24 24 0 0 0 0 10"/>
+        <path d="M7 19.5a24 24 0 0 0 10 0"/>
+        <path d="M7 4.5a24 24 0 0 1 10 0"/>
+        <rect x="17" y="17" width="5" height="5" rx="1"/>
+        <rect x="17" y="2" width="5" height="5" rx="1"/>
+        <rect x="2" y="17" width="5" height="5" rx="1"/>
+        <rect x="2" y="2" width="5" height="5" rx="1"/>
+    </symbol>
+    <symbol id="icon-mask" viewBox="0 0 24 24">
+        <path d="M10 11h.01"/>
+        <path d="M14 6h.01"/>
+        <path d="M18 6h.01"/>
+        <path d="M6.5 13.1h.01"/>
+        <path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/>
+        <path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/>
+        <path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/>
+        <path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/>
+    </symbol>
+    <symbol id="icon-bug" viewBox="0 0 24 24">
+        <rect width="8" height="14" x="8" y="6" rx="4"/>
+        <path d="m19 7-3 3"/>
+        <path d="m5 7 3 3"/>
+        <path d="m19 19-3-3"/>
+        <path d="m5 19 3-3"/>
+        <path d="M20 13h-4"/>
+        <path d="M4 13h4"/>
+        <path d="m10 4 1-2"/>
+        <path d="m14 4-1-2"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>
+        <circle cx="12" cy="12" r="10"/>
+    </symbol>
+    <symbol id="icon-rocket" viewBox="0 0 24 24">
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+    </symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24">
+        <circle cx="6" cy="19" r="3"/>
+        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+        <circle cx="18" cy="5" r="3"/>
+    </symbol>
+    <symbol id="icon-tablet" viewBox="0 0 24 24">
+        <rect width="10" height="14" x="3" y="8" rx="2"/>
+        <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4"/>
+        <path d="M8 18h.01"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="M6 10l6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+    </symbol>
+    <symbol id="elephant" viewBox="0 0 167 114">
+        <style>
+          path {
+            --face: var(--color, currentColor);
+            --ears: color-mix(in oklch, var(--face), #000 10%);
+            --sun: color-mix(in oklch, var(--face), #000 4%);
+          }
+        </style>
+        <path fill="#030D14" d="M78 35h49v27H78z"/>
+        <path fill="var(--ears)"
+              d="M160.5 61.3c4-9.3 4.8-35-10.2-37.3-7.8-1.2-12.9 1-18.4 6.6-4.5 4.5-7.3 28.4-6.3 33.5 1.2 6 .5 2.7 10.7 6.8 11.3 4.6 19.4 1.7 24.2-9.6ZM48.6 44c-2.7-9.8 5-40.3 20.8-36.1 6.8 1.8 10.2 4.6 13.9 11.6 3.1 6-4.8 9.7-7.3 16.2-2.9 7.5 2 19-6 19.8-9.4 1-18.2.3-21.4-11.5Z"/>
+        <path fill="var(--face)"
+              d="M84.5 16.4c9-6 16.4-3.3 26.2-1.2 9.1 2 19.9 3.9 25 14.1 3.3 6.5 2.8 11.3 1.8 18.2a43.2 43.2 0 0 1-6.5 16.1 46.4 46.4 0 0 1-4.4 6 13.1 13.1 0 0 1-3.7 3 17.8 17.8 0 0 1-6.3 1.5h-.4l-3.3 3.3-8 11.7-.1.3-.6 1c-.5 1-1.1 2.1-2 3.4a26.6 26.6 0 0 1-6.3 7.4 23.5 23.5 0 0 1-23.3 2.9c-4-1.4-7-3-9.7-5.5a27.5 27.5 0 0 1-6.2-9 50.4 50.4 0 0 1-2.1-5.3 11 11 0 0 1-.6-2.5 3.4 3.4 0 0 1 .5-2.2c1-1.4 2.3-1.5 3.4-1.5s1.9 0 2.7-.3c.7-.3 1-.8 1.5-1.5l1-1a3.3 3.3 0 0 1 1.8-.5h2c.7.2 1.2.7 1.8 1.3a5.2 5.2 0 0 1 1 3.4c.1 1.1 0 2 .4 2.8a12 12 0 0 0 2.7 4.5 4.8 4.8 0 0 0 4 1.4 4.6 4.6 0 0 0 3.4-1.8 14 14 0 0 0 2-4.7c.4-1.8 0-4.6-.5-7a44.2 44.2 0 0 0-1-4v-.1l-6-8.6v-.1l.9-.4-1 .4a16.2 16.2 0 0 1-.4-1.2 47.5 47.5 0 0 1-3.1-14c-.5-7.9-.7-13.4 3.4-20.5 2.6-4.5 5.4-6.8 9.9-9.8ZM59 79Zm.4 0Zm2.3-.9a3.7 3.7 0 0 1-1.7.8 3.8 3.8 0 0 0 1.8-.8Zm1.6-1.7Zm.1-.1Zm59-4.6h-.2.3l.1-.1h-.1Zm-4.8-27.2c-5.4-1.6-10.2 7.9-11.2 10-.1.2 0 .5.4.4 1.5-.2 5.2-.6 7.8 0 3.1.8 7.7 4.4 7.7 4.4s2.6-12.6-4.7-14.8Zm-44.2 9.9a48.4 48.4 0 0 0-.2-.6l.2.6Zm17.3-15c-5.5-1.6-10.4 7.3-11.2 9.2-.1.2 0 .4.3.4 1.4 0 5.2 0 7.9.6 3.1.7 7.8 3.7 7.8 3.7s2.5-11.6-4.8-13.8Zm-18.3 10 .3 1.7-.1-.7-.2-1Zm0-.6v.2-.2Zm-.4-6Zm0-1Zm-.1-1v-1 1ZM132.5 26l-.3-.4.3.4Zm-.4-.5Zm-.4-.4Zm-.4-.4Zm-13.8-7a65 65 0 0 1-.9-.3l1 .3Zm-27.4-3.1.4-.2-.4.2ZM71.9 41.2v.3-.6.3Z"/>
+        <path fill="var(--sun)"
+              d="M85 17.2c8.6-5 15.5-3.1 25.5-1 5 1-8.4 29-8.5 29 0 .1-3.8 8.8-4 14.7 0 3.8.5 5 .5 8.9 0 4.5.9 8-.8 12.3-2.7 6.5-6 11.6-12 13.3-5 1.5-13-1.8-13-1.8s-6.1-4-8.4-7.8c-1.2-2.2-2.2-6-2.2-6s.8-3 2.9-3c1.5-.1 2-.2 3 1 1.3 1.5.4 3.9 1.2 5.8 1.3 3.7 3.8 7 7.8 6.6 3.7-.4 5-3 6-7.3a26 26 0 0 0-1.5-11.7l-5.8-8.7s-3.2-9-3.5-14.8c-.5-8-.8-13.3 3.3-20 2.7-4.5 5-6.8 9.6-9.5Zm5.7 22.4c-5.5-1.7-10.4 7.2-11.2 9-.1.3 0 .6.3.6 1.4 0 5.2 0 7.9.5 3.1.7 7.8 3.7 7.8 3.7s2.5-11.6-4.8-13.8Z"/>
+        <path fill="#fff"
+              d="M76.2 60.2c-.6-.3-1.2-.3-1.8-.1-1 .2-3 3-5 4.4-2.4 1.6-6.1 2.4-6.5 3.1-.2.4-.1.6 0 1 .1.8.7 1 1.3 1.5a9.3 9.3 0 0 0 4.3 2c2 .6 3 .4 5 .2 3-.3 7.5-2.7 7.5-2.7s-1-7.2-4.9-9.4ZM116 72.8c1-.2 2.7.1 2.7.1s1.6 3.3 3 5.1c1.8 2.2 5.4 4.7 5.4 4.7v1.1c-.4.8-1.9 1-1.9 1s-2.7.7-4.5.6a14.7 14.7 0 0 1-6.1-1.3c-2.4-1-4.8-4.2-4.8-4.2s2.5-6.6 6.2-7.1Z"/>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 167 114">
+        <style>
+          .g {
+            transform-origin: center;
+            filter: drop-shadow(0 0 2px #0006);
+          }
+          .l { color: #D75348; filter: blur(1px); }
+          .r { color: #2EAD32; }
+        </style>
+        <g class="g" transform="translate(-45, 6) rotate(-29) scale(0.74) ">
+            <use href="#elephant" class="e l"/>
+        </g>
+        <g class="g">
+            <use href="#elephant" class="e r"/>
+        </g>
+    </symbol>
+</svg>
+
+<div class="split-layout" data-controller="navigation">
+
+    <header class="split-layout__static">
+        <div class="pane pane--left">
+            <div class="pane__title pane__title--left">
+                <div class="brand-stack">
+                    <a class="brand__logo" href="/">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 114" width="167" height="114">
+                            <use href="#logo"/>
+                        </svg>
+                    </a>
+                    <p class="brand-heading">
+                        <a href="/">
+                            Playwright<span>PHP</span>
+                        </a>
+                    </p>
+                    <p class="brand-subtext">
+                        <span class="brand-subtext__part">
+                            Made in JS  
+                        </span>
+                        <span class="brand-subtext__part">
+                            <span class="brand-subtext__accent">Unleashed</span> in PHP    
+                        </span>
+                    </p>
+                </div>
+            </div>
+            <div class="pane__content pane__content--left">
+                <div class="stage-canvas" data-controller="stage">
+                    <svg class="stage-svg" viewBox="0 0 800 600" role="img" aria-hidden="true">
+                        <defs>
+                            <clipPath id="stage-screen">
+                                <rect x="50" y="112" width="700" height="436"></rect>
+                            </clipPath>
+                            <symbol id="stage-form">
+                                <rect x="0" y="0" width="200" height="24" rx="4" class="stage-input"></rect>
+                                <rect x="0" y="40" width="200" height="24" rx="4" class="stage-input"></rect>
+                                <rect x="0" y="80" width="240" height="80" rx="4" class="stage-input"></rect>
+                                <rect x="0" y="180" width="80" height="28" rx="4" class="stage-button"></rect>
+                            </symbol>
+                        </defs>
+
+                        <g class="stage-browser">
+                            <rect x="50" y="50" width="700" height="500" rx="16" class="stage-browser__body"></rect>
+                            <line x1="50" y1="110" x2="750" y2="110" class="stage-browser__divider"></line>
+                            <circle cx="80" cy="80" r="6" class="stage-browser__dot"></circle>
+                            <circle cx="105" cy="80" r="6" class="stage-browser__dot"></circle>
+                            <circle cx="130" cy="80" r="6" class="stage-browser__dot"></circle>
+                            <rect x="200" y="68" width="400" height="24" rx="6" class="stage-browser__bar"></rect>
+                        </g>
+
+                        <g clip-path="url(#stage-screen)">
+                            <g transform="translate(95 112) scale(1.45)">
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="playwright">
+                                    <use href="#stage-form" x="50" y="60"/>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="locators">
+                                    <use href="#stage-form" x="50" y="60"/>
+
+                                    <circle cx="170" cy="180" r="30" class="stage-target"></circle>
+                                    <circle cx="170" cy="180" r="10" class="stage-target stage-target--inner"></circle>
+                                    <path d="M170 140 L170 220" class="stage-target-line"></path>
+                                    <path d="M50 180 L290 180" class="stage-target-line"></path>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="interact">
+                                    <use href="#stage-form" x="50" y="60"/>
+                                    <text x="60" y="77" class="stage-typed-text" font-size="10" fill="rgba(255,255,255,0.7)"></text>
+
+                                    <g class="stage-tap">
+                                        <circle cx="90" cy="254" r="8" class="stage-tap--fill"></circle>
+                                        <circle cx="90" cy="254" r="8" class="stage-tap--stroke"></circle>
+                                    </g>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="assertions">
+                                    <use href="#stage-form" x="50" y="60"/>
+                                    <path d="M260 72 L266 78 L278 66" class="stage-check stage-check-1"></path>
+                                    <path d="M260 112 L266 118 L278 106" class="stage-check stage-check-2"></path>
+                                    <path d="M300 180 L306 186 L318 174" class="stage-check stage-check-3"></path>
+                                    <path d="M145 254 L149 258 L157 248" class="stage-check stage-check-4"></path>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="debug">
+                                    <use href="#stage-form" x="50" y="60"/>
+
+                                    <!-- Console panel sliding up -->
+                                    <g class="stage-console-panel">
+                                        <rect x="-45" y="200" width="700" height="200" rx="0" class="stage-console-bg"></rect>
+                                        <line x1="-45" y1="200" x2="655" y2="200" class="stage-console-border"></line>
+
+                                        <!-- Console logs appearing -->
+                                        <g transform="translate(-20, 20)">
+                                            <rect x="50" y="210" width="180" height="6" rx="3" class="stage-log stage-log-1"></rect>
+                                            <rect x="50" y="223" width="200" height="6" rx="3" class="stage-log stage-log--warn stage-log-2"></rect>
+                                            <rect x="50" y="236" width="150" height="6" rx="3" class="stage-log stage-log--error stage-log-3"></rect>
+                                            <rect x="50" y="249" width="190" height="6" rx="3" class="stage-log stage-log--error stage-log-4"></rect>
+                                        </g>
+                                    </g>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="install">
+                                    <rect x="50" y="100" width="256" height="106" rx="14" class="stage-terminal"></rect>
+                                    <rect x="66" y="122" width="210" height="10" rx="5" class="stage-line"></rect>
+                                    <rect x="66" y="140" width="160" height="10" rx="5" class="stage-line stage-line--muted"></rect>
+                                    <rect x="66" y="172" width="96" height="8" rx="4" class="stage-line stage-line--muted"></rect>
+                                </g>
+
+                                <g class="stage-scene" data-stage-target="scene" data-scene-id="support">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                                          transform="translate(165.5 105.5) scale(5.4)" class="stage-heart"></path>
+                                </g>
+                            </g>
+                        </g>
+
+                        <g class="stage-scene stage-scene--devices" data-stage-target="scene" data-scene-id="browsers">
+                            <!-- Main browser content -->
+                            <g class="stage-device stage-device--desktop">
+                            </g>
+
+                            <!-- Tablet -->
+                            <g class="stage-device stage-device--tablet">
+                                <g transform="translate(120 220)">
+                                    <rect width="220" height="300" rx="12" class="stage-device__shell"></rect>
+                                    <g transform="translate(25 40) scale(0.75)">
+                                        <use href="#stage-form"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- Phone -->
+                            <g class="stage-device stage-device--phone">
+                                <g transform="translate(540 260)">
+                                    <rect width="120" height="240" rx="14" class="stage-device__shell"></rect>
+                                    <g transform="translate(15 40) scale(0.4)">
+                                        <rect x="0" y="0" width="200" height="30" rx="4" class="stage-input"></rect>
+                                        <rect x="0" y="50" width="200" height="30" rx="4" class="stage-input"></rect>
+                                        <rect x="0" y="100" width="240" height="80" rx="4" class="stage-input"></rect>
+                                        <rect x="0" y="200" width="240" height="35" rx="4" class="stage-button"></rect>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="hero">
+                    <div class="hero-meta">
+                        <div class="hero-meta__item">
+                            <span class="hero-meta__label">PHP</span>
+                            <span class="hero-meta__value">
+                                <a href="https://github.com/playwright-php/playwright/blob/main/composer.json" target="_blank">8.2+</a>
+                            </span>
+                        </div>
+                        <div class="hero-meta__item">
+                            <span class="hero-meta__label">Release</span>
+                            <span class="hero-meta__value">
+                                <a href="https://github.com/playwright-php/playwright/releases" target="_blank">1.0.0</a>
+                            </span>
+                        </div>
+                        <div class="hero-meta__item">
+                            <span class="hero-meta__label">License</span>
+                            <span class="hero-meta__value">
+                                <a href="https://github.com/playwright-php/playwright/blob/main/LICENSE" target="_blank">MIT</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="center-nav" aria-label="Section shortcuts">
+        <a href="#playwright" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="0" data-stage-scene="playwright"
+           data-action="click->navigation#to" title="Playwright PHP">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-mask"></use>
+            </svg>
+        </a>
+        <a href="#browsers" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="1" data-stage-scene="browsers"
+           data-action="click->navigation#to" title="Browsers">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-compass"></use>
+            </svg>
+        </a>
+        <a href="#locators" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="2" data-stage-scene="locators"
+           data-action="click->navigation#to" title="Locators">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-focus"></use>
+            </svg>
+        </a>
+        <a href="#interact" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="3" data-stage-scene="interact"
+           data-action="click->navigation#to" title="Interact">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-mouse-pointer-2"></use>
+            </svg>
+        </a>
+        <a href="#assertions" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="4" data-stage-scene="assertions"
+           data-action="click->navigation#to" title="Assertions">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-list-checks"></use>
+            </svg>
+        </a>
+        <a href="#debug" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="5" data-stage-scene="debug"
+           data-action="click->navigation#to" title="Debugging">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-bug"></use>
+            </svg>
+        </a>
+        <a href="#install" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="6" data-stage-scene="install"
+           data-action="click->navigation#to" title="Install">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-rocket"></use>
+            </svg>
+        </a>
+        <a href="#support" class="nav-icon-btn btn-scale" data-navigation-target="navButton" data-navigation-number-param="7" data-stage-scene="support"
+           data-action="click->navigation#to" title="Support">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-heart"></use>
+            </svg>
+        </a>
+    </nav>
+
+    <main class="split-layout__scrollable" id="scroller" data-scroll-root>
+
+
+        <section class="section section--hero" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="0"
+                 data-navigation-target="section" id="playwright">
+            <div class="hero">
+                <h1 class="hero-title">
+                    Real browsers.
+                    <br/>
+                    <span class="hero-title__accent">From PHP.</span>
+                </h1>
+                <p class="hero-description">
+                    Full Playwright API, native PHP DX — just real browsers and first-class assertions.
+                </p>
+                <div class="code-block">
+                    <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+use Playwright\Playwright;
+
+$browser = Playwright::chromium();
+$page = $browser->newPage();
+
+$page->goto('https://playwright-php.dev');
+
+echo $page->title();
+echo $page->locator('h1')->textContent();
+
+$page->screenshot('example.png');
+
+$browser->close();</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="1"
+                 data-navigation-target="section" id="browsers">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-compass"></use>
+                        </svg>
+                        Browsers & devices
+                    </div>
+                    <h2 class="section__title">Launch real engines</h2>
+                    <p class="section__description">Start <span class="section__accent">Chromium, Firefox, or WebKit</span> with PHP-ready presets for desktop
+                        and mobile runs.</p>
+                </div>
+
+                <div class="section__body">
+
+                    <div class="code-block">
+                        <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+$browser = Playwright::chromium([
+    'headless' => true,
+    'viewport' => [
+        'width' => 1920,
+        'height' => 1080
+    ],
+    'screen' => [
+        'width' => 3840,
+        'height' => 2160
+    ]
+]);
+
+$page = $browser->newPage();
+$page->goto('https://www.whatsmybrowser.org');
+echo $page->title();</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="package-grid">
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-tablet"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Device presets</h3>
+                                <p class="feature-card__meta">Preset viewports for flagship phones.</p>
+                            </div>
+                        </article>
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-loader"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Headless CI</h3>
+                                <p class="feature-card__meta">Headless runs emit traces and HARs.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="2"
+                 data-navigation-target="section" id="locators">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-focus"></use>
+                        </svg>
+                        Finders keepers
+                    </div>
+                    <h2 class="section__title">Smart Locators</h2>
+                    <p class="section__description">Find elements with <span class="section__accent">typed locators</span> and <span class="section__accent">auto-wait</span>. No sleeps, no manual polling.</p>
+                </div>
+
+                <div class="section__body">
+                    <div class="code-block">
+                        <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+$button = $page->getByRole('button', ['name' => 'Add to cart']);
+$input = $page->getByLabel('Email');
+
+$products = $page->locator('.product');
+$firstProduct = $products->first();
+$recentProducts = $products->filter(['hasText' => 'new']);
+
+$price = $products->locator('.price');</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="package-grid">
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-focus"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Deterministic waits</h3>
+                                <p class="feature-card__meta">Auto-wait spans selectors, navigation, and assertions.</p>
+                            </div>
+                        </article>
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-route"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Tabs &amp; history</h3>
+                                <p class="feature-card__meta">Open tabs, switch contexts, and drive back/forward entirely in PHP.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="3"
+                 data-navigation-target="section" id="interact">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-mouse-pointer-2"></use>
+                        </svg>
+                        Input Control
+                    </div>
+                    <h2 class="section__title">Click. Type. Tap.</h2>
+                    <p class="section__description">
+                        Drive the browser with trusted input events. Automate file uploads, drag-and-drop, and keyboard shortcuts directly from PHP to match
+                        <span class="section__accent">real user behavior</span>.
+                    </p>
+                </div>
+
+                <div class="section__body">
+                    <div class="code-block">
+                        <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+// Mouse
+$page->locator('#search-input')->hover();
+$page->mouse->move(220, 410);
+
+// Keyboard
+$page->locator('#search-input')->focus();
+$page->keyboard->type('Hello World', ['delay' => 100]);
+$page->keyboard->press('Control+A');
+
+// Click, Type, Tap
+$page->click('button#add-to-cart');</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="package-grid">
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                                <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/>
+                                <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/>
+                                <path d="M3 5a2 2 0 0 0 2 2h3"/>
+                                <path d="M3 3v13a2 2 0 0 0 2 2h3"/>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">File uploads</h3>
+                                <p class="feature-card__meta">Upload fixtures, streams, buffers like users.</p>
+                            </div>
+                        </article>
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-terminal"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Keyboard macros</h3>
+                                <p class="feature-card__meta">Send chords, modifiers, full shortcuts.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="4"
+                 data-navigation-target="section" id="assertions">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-list-checks"></use>
+                        </svg>
+                        This is not a test.
+                    </div>
+                    <h2 class="section__title">Flaky-free Assertions</h2>
+                    <p class="section__description">
+                        Built-in matchers with <span class="section__accent">auto-wait</span> and <span class="section__accent">auto-retry</span> so tests stay stable when the UI isn't.
+                    </p>
+                </div>
+                <div class="section__body">
+                    <div class="code-block">
+                        <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+// Assert on page
+expect($page)->toHaveTitle('Products - Example Store');
+expect($page)->not()->toHaveURL('/error');
+
+// Assert on locators
+expect($page->locator('.product-title'))->toBeVisible();
+expect($page->locator('button'))->toHaveAttribute('type', 'submit');
+expect($page->locator('.grid'))->toHaveCss('display', 'grid');</code></pre>
+                        </div>
+                    </div>
+                    <div class="package-grid">
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-list-checks"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">PHPUnit ready</h3>
+                                <p class="feature-card__meta">Drop in assertions into your tests.</p>
+                            </div>
+                        </article>
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-layers"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Network control</h3>
+                                <p class="feature-card__meta">Block or mock assets and API calls.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="5"
+                 data-navigation-target="section" id="debug">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-bug"></use>
+                        </svg>
+                        Debug +
+                    </div>
+                    <h2 class="section__title">Time-travel debugging</h2>
+                    <p class="section__description">Control time with <span class="section__accent">clock API</span>. Fast-forward timers, test expiry, and time-dependent flows.</p>
+                </div>
+
+                <div class="section__body">
+                    <div class="code-block">
+
+                        <div class="code-block__content">
+<pre><code class="language-php">&lt;?php
+
+$context = Playwright::chromium();
+$page = $context->newPage();
+
+$context->startTracing($page);
+
+$page->goto('https://example.com');
+$page->click('button');
+
+$context->stopTracing($page, 'trace.zip');
+// trace.zip contains DOM snapshots, interactions, and resources loaded</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="package-grid">
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-compass"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Fast-forward time</h3>
+                                <p class="feature-card__meta">Skip timers and intervals instantly.</p>
+                            </div>
+                        </article>
+                        <article class="feature-card">
+                            <svg class="icon feature-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-rocket"></use>
+                            </svg>
+                            <div class="feature-card__body">
+                                <h3 class="feature-card__title">Video artifacts</h3>
+                                <p class="feature-card__meta">Record MP4 runs for handoffs, CI.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="6"
+                 data-navigation-target="section" id="install">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-rocket"></use>
+                        </svg>
+                        Press Start
+                    </div>
+                    <h2 class="section__title">Get started</h2>
+                    <p class="section__description">Go from zero to full browser automation in under 60 seconds.</p>
+                </div>
+
+                <div class="section__body">
+                    <div class="code-block">
+                        <div class="code-block__content">
+<pre><code class="nohighlight hljs"><span class="install-comment"># 1. Install the package</span>
+<span class="hljs-keyword">composer</span> <span class="hljs-keyword">require</span> <span class="hljs-string">playwright-php/playwright</span>
+
+<span class="install-comment"># 2. Download browsers</span>
+<span class="hljs-keyword">vendor/bin/playwright</span> <span class="hljs-keyword">install</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="install-cta">
+                        <a class="install-cta__link" href="https://github.com/playwright-php/playwright#readme" target="_blank" rel="noopener noreferrer">Read
+                            the Docs</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-controller="scroll-observer" data-action="scroll:enter->navigation#to" data-navigation-number-param="7"
+                 data-navigation-target="section" id="support">
+            <div class="section__content">
+                <div class="section__header">
+                    <div class="section__eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-heart"></use>
+                        </svg>
+                        Get Involved
+                    </div>
+                    <h2 class="section__title">Want to help?</h2>
+                    <p class="section__description">
+                        Playwright PHP thrives on community support. Whether you write code, sponsor development, or share your knowledge, your help drives the
+                        project forward.
+                    </p>
+                </div>
+
+                <div class="section__body">
+                    <div class="support-grid">
+                        <article class="support-card">
+                            <svg class="icon support-card__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                                <circle cx="18" cy="18" r="3"/>
+                                <circle cx="6" cy="6" r="3"/>
+                                <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+                                <line x1="6" x2="6" y1="9" y2="21"/>
+                            </svg>
+                            <h3 class="support-card__title">
+                                <a href="https://github.com/playwright-php/playwright" class="support-card__link" target="_blank">Contribute</a>
+                            </h3>
+                            <p class="support-card__text">Report bugs, suggest features, or submit pull requests to improve the library.</p>
+                        </article>
+                        <article class="support-card">
+                            <svg class="icon support-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-heart"></use>
+                            </svg>
+                            <h3 class="support-card__title">
+                                <a href="https://github.com/sponsors/smnandre" class="support-card__link" target="_blank">Sponsor</a>
+                            </h3>
+                            <p class="support-card__text">Support ongoing development and maintenance through GitHub Sponsors.</p>
+                        </article>
+                        <article class="support-card">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" class="icon support-card__icon" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <h3 class="support-card__title">
+                                <a href="https://github.com/playwright-php/playwright/issues" class="support-card__link" target="_blank">Feedback</a>
+                            </h3>
+                            <p class="support-card__text">Share your ideas, report issues, or request features to help shape the future of the project.</p>
+                        </article>
+                        <article class="support-card">
+                            <svg class="icon support-card__icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-route"></use>
+                            </svg>
+                            <h3 class="support-card__title">
+                                <a href="#" class="support-card__link">Spread the word</a>
+                            </h3>
+                            <p class="support-card__text">Write tutorials, share on social media, or tell your team about Playwright PHP.</p>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <a href="https://github.com/playwright-php/playwright" class="corner-btn btn-scale" title="GitHub" target="_blank">
+            <svg class="icon icon--filled" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 0 1 8 8 8 8 0 0 1-5.5 7.6c-.3 0-.5-.2-.5-.4V13c0-.7-.2-1.2-.5-1.5 1.7-.2 3.6-.9 3.6-4 0-.8-.3-1.5-.8-2 0-.3.4-1 0-2.2 0 0-.8-.2-2.3.8a7.4 7.4 0 0 0-4 0c-1.5-1-2.2-.8-2.2-.8-.4 1.1-.1 2 0 2.1a3 3 0 0 0-.9 2.2c0 3 1.9 3.7 3.7 4-.3.1-.5.5-.6 1-.4.2-1.6.5-2.3-.7-.1-.2-.6-.8-1.2-.8-.7 0-.3.4 0 .5.3.2.7 1 .8 1.2.2.4.7 1.3 2.7 1v1.4c0 .2-.1.5-.5.4A8 8 0 0 1 0 8a8 8 0 0 1 8-8Z"></path>
+            </svg>
+        </a>
+
+        <a class="nav-btn btn-scale" id="btn-down" aria-label="Next section" data-navigation-target="downLink" href="#browsers">
+            <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron-down"></use>
+            </svg>
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">
+            <a href="/" class="footer-link footer-logo">PLAYWRIGHT<span>PHP</span></a> · © 2025 ·
+            <a href="https://smnandre.dev" target="_blank" rel="author me" class="footer-link">Simon André</a>
+        </p>
+        <p class="footer-note">
+            This project is not affiliated with or endorsed by Microsoft.
+        </p>
+    </footer>
+</div>
 </body>
 </html>
